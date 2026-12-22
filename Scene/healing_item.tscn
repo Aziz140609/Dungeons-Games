@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b4wy772w2y4wv"]
+
+[ext_resource type="Texture2D" uid="uid://dvkbuo0y26rp8" path="res://Assets/Item/Red Potion Pixel Art Sprite.png" id="2_dg55t"]
+[ext_resource type="Script" uid="uid://csfm2cdsi08tk" path="res://Script/healing_item.gd" id="2_heal"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8jovo"]
+radius = 8.062258
+
+[node name="healing item" type="Area2D" unique_id=1728147311]
+script = ExtResource("2_heal")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1423574603]
+shape = SubResource("CircleShape2D_8jovo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1415397533]
+position = Vector2(0, 2.9802322e-08)
+scale = Vector2(0.011427898, 0.011427897)
+texture = ExtResource("2_dg55t")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cken23ip6kg4m"]
+
+[ext_resource type="Texture2D" uid="uid://chxj67w16hk07" path="res://Assets/HUD/png/4x/slots/slot_normal.png" id="1_lincj"]
+[ext_resource type="Texture2D" uid="uid://ck18wwts1plic" path="res://Assets/HUD/png/4x/slots/slot_selected.png" id="2_hpd4g"]
+[ext_resource type="Texture2D" uid="uid://b3l6tspyath2f" path="res://Assets/HUD/png/4x/slots/slot_hover.png" id="3_e0vs5"]
+[ext_resource type="Texture2D" uid="uid://ca20sbp0b8sup" path="res://Assets/HUD/png/4x/slots/slot_disabled.png" id="4_g2ab5"]
+
+[node name="Slot" type="TextureButton" unique_id=1876038572]
+custom_minimum_size = Vector2(48, 48)
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_lincj")
+texture_pressed = ExtResource("2_hpd4g")
+texture_hover = ExtResource("3_e0vs5")
+texture_disabled = ExtResource("4_g2ab5")
+
+[node name="Item Icon" type="TextureRect" parent="." unique_id=464304813]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="AmountLabel" type="Label" parent="." unique_id=186117902]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16666667
+anchor_top = 0.5208333
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+vertical_alignment = 2
+metadata/_edit_use_anchors_ = true

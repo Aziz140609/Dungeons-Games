@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bki5fn0hrkbfd"]
+
+[ext_resource type="PackedScene" uid="uid://blx3hp18it27m" path="res://Scene/level2.tscn" id="1_4jv7b"]
+[ext_resource type="PackedScene" uid="uid://dkq8jnkwb6gy4" path="res://Scene/Character.tscn" id="2_03iqk"]
+[ext_resource type="PackedScene" uid="uid://c5q08cxrbvf3" path="res://Scene/org.tscn" id="3_ihreq"]
+[ext_resource type="PackedScene" uid="uid://b4wy772w2y4wv" path="res://Scene/healing_item.tscn" id="4_03iqk"]
+
+[node name="Game" type="Node2D" unique_id=1874904585]
+
+[node name="level2" parent="." unique_id=922839569 instance=ExtResource("1_4jv7b")]
+
+[node name="Character" parent="." unique_id=657262013 instance=ExtResource("2_03iqk")]
+position = Vector2(259, 229)
+
+[node name="enemies" type="Node2D" parent="." unique_id=1616727567]
+position = Vector2(259, 229)
+
+[node name="org" parent="enemies" unique_id=989174260 instance=ExtResource("3_ihreq")]
+position = Vector2(-37, 59)
+
+[node name="org11" parent="enemies" unique_id=1171726948 instance=ExtResource("3_ihreq")]
+position = Vector2(20, -57)
+
+[node name="org2" parent="enemies" unique_id=323355880 instance=ExtResource("3_ihreq")]
+position = Vector2(96, -159)
+
+[node name="org3" parent="enemies" unique_id=54810566 instance=ExtResource("3_ihreq")]
+position = Vector2(67, -181)
+
+[node name="org4" parent="enemies" unique_id=1858925147 instance=ExtResource("3_ihreq")]
+position = Vector2(-211, 101)
+
+[node name="org5" parent="enemies" unique_id=1237254738 instance=ExtResource("3_ihreq")]
+position = Vector2(-216, 18)
+
+[node name="org6" parent="enemies" unique_id=1233790385 instance=ExtResource("3_ihreq")]
+position = Vector2(226, 115)
+
+[node name="org7" parent="enemies" unique_id=1530227251 instance=ExtResource("3_ihreq")]
+position = Vector2(201, -109)
+
+[node name="org8" parent="enemies" unique_id=72917850 instance=ExtResource("3_ihreq")]
+position = Vector2(-87, 206)
+
+[node name="org9" parent="enemies" unique_id=1201478061 instance=ExtResource("3_ihreq")]
+position = Vector2(178, -59)
+
+[node name="org10" parent="enemies" unique_id=810004829 instance=ExtResource("3_ihreq")]
+position = Vector2(178, 144)
+
+[node name="healing item" parent="." unique_id=1728147311 instance=ExtResource("4_03iqk")]
+position = Vector2(211, 181)

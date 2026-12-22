@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bgfbec3blmmf3"]
+
+[ext_resource type="Script" uid="uid://ccv04iad4sl4k" path="res://Script/healt_bar.gd" id="1_0apqc"]
+[ext_resource type="Texture2D" uid="uid://cpmk12tpy4dp8" path="res://Assets/Item/Loot/loot (23).png" id="2_uhl1w"]
+[ext_resource type="PackedScene" uid="uid://cken23ip6kg4m" path="res://Scene/slot.tscn" id="3_ttqxt"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1064409245]
+script = ExtResource("1_0apqc")
+
+[node name="Healt bar" type="ProgressBar" parent="." unique_id=1111685749]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 270.0
+offset_bottom = 47.0
+value = 100.0
+
+[node name="BackPack" type="TextureButton" parent="." unique_id=284123843]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+offset_right = 64.0
+grow_vertical = 0
+texture_normal = ExtResource("2_uhl1w")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="InventoryPanel" type="PanelContainer" parent="." unique_id=1596827711]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="InventoryPanel" unique_id=1233532331]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="SlotGrid" type="GridContainer" parent="InventoryPanel/MarginContainer" unique_id=327660073]
+layout_mode = 2
+columns = 4
+
+[node name="Slot" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=1876038572 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot2" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=1625907543 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot3" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=352536762 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot4" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=85684381 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot5" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=1227372573 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot6" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=205766864 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot7" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=683988111 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot8" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=15461909 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot9" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=2053530415 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot10" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=433334942 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot11" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=48517719 instance=ExtResource("3_ttqxt")]
+layout_mode = 2
+
+[node name="Slot12" parent="InventoryPanel/MarginContainer/SlotGrid" unique_id=1157534835 instance=ExtResource("3_ttqxt")]
+layout_mode = 2

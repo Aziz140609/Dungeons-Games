@@ -1,0 +1,18 @@
+Coins, Currency & Loot - itch.io licence
+Copyright (c) 2026 Husnain Mehmood. All rights reserved except as granted below.
+
+By downloading these files you may:
+- use them, modified or unmodified, in any number of games, apps, prototypes, videos and other
+  projects, free or commercial, without credit (credit is appreciated);
+- modify them for use in your own projects.
+
+You may not:
+- sell, give away, re-upload or otherwise redistribute these files, or modified versions of them,
+  as assets (for example in an asset pack, template, marketplace listing or file share);
+- include them in a source-code or project release in a form that lets others extract and reuse them as assets;
+- claim them as your own work.
+
+The licence is for the person or team that downloaded the files. Files from the paid
+version are only licensed to buyers of that version.
+
+The files are provided as-is, without warranty of any kind.

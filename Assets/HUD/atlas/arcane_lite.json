@@ -1,0 +1,653 @@
+{
+  "atlas_size": [
+    256,
+    256
+  ],
+  "rect_format": "x,y,width,height",
+  "nine_slice_order": "left,top,right,bottom",
+  "assets": [
+    {
+      "name": "panel_astral",
+      "category": "panels",
+      "width": 48,
+      "height": 48,
+      "nine_slice": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "path": "png/1x/panels/panel_astral.png",
+      "scaled_paths": {
+        "2": "png/2x/panels/panel_astral.png",
+        "4": "png/4x/panels/panel_astral.png"
+      },
+      "atlas_rect": [
+        2,
+        2,
+        48,
+        48
+      ]
+    },
+    {
+      "name": "tooltip",
+      "category": "panels",
+      "width": 32,
+      "height": 24,
+      "nine_slice": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "path": "png/1x/panels/tooltip.png",
+      "scaled_paths": {
+        "2": "png/2x/panels/tooltip.png",
+        "4": "png/4x/panels/tooltip.png"
+      },
+      "atlas_rect": [
+        54,
+        2,
+        32,
+        24
+      ]
+    },
+    {
+      "name": "dialogue",
+      "category": "panels",
+      "width": 80,
+      "height": 48,
+      "nine_slice": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "path": "png/1x/panels/dialogue.png",
+      "scaled_paths": {
+        "2": "png/2x/panels/dialogue.png",
+        "4": "png/4x/panels/dialogue.png"
+      },
+      "atlas_rect": [
+        90,
+        2,
+        80,
+        48
+      ]
+    },
+    {
+      "name": "button_normal",
+      "category": "buttons",
+      "width": 80,
+      "height": 24,
+      "state": "normal",
+      "path": "png/1x/buttons/button_normal.png",
+      "scaled_paths": {
+        "2": "png/2x/buttons/button_normal.png",
+        "4": "png/4x/buttons/button_normal.png"
+      },
+      "atlas_rect": [
+        174,
+        2,
+        80,
+        24
+      ]
+    },
+    {
+      "name": "button_hover",
+      "category": "buttons",
+      "width": 80,
+      "height": 24,
+      "state": "hover",
+      "path": "png/1x/buttons/button_hover.png",
+      "scaled_paths": {
+        "2": "png/2x/buttons/button_hover.png",
+        "4": "png/4x/buttons/button_hover.png"
+      },
+      "atlas_rect": [
+        2,
+        54,
+        80,
+        24
+      ]
+    },
+    {
+      "name": "button_pressed",
+      "category": "buttons",
+      "width": 80,
+      "height": 24,
+      "state": "pressed",
+      "path": "png/1x/buttons/button_pressed.png",
+      "scaled_paths": {
+        "2": "png/2x/buttons/button_pressed.png",
+        "4": "png/4x/buttons/button_pressed.png"
+      },
+      "atlas_rect": [
+        86,
+        54,
+        80,
+        24
+      ]
+    },
+    {
+      "name": "button_disabled",
+      "category": "buttons",
+      "width": 80,
+      "height": 24,
+      "state": "disabled",
+      "path": "png/1x/buttons/button_disabled.png",
+      "scaled_paths": {
+        "2": "png/2x/buttons/button_disabled.png",
+        "4": "png/4x/buttons/button_disabled.png"
+      },
+      "atlas_rect": [
+        170,
+        54,
+        80,
+        24
+      ]
+    },
+    {
+      "name": "astral_crest",
+      "category": "decoration",
+      "width": 48,
+      "height": 16,
+      "path": "png/1x/decoration/astral_crest.png",
+      "scaled_paths": {
+        "2": "png/2x/decoration/astral_crest.png",
+        "4": "png/4x/decoration/astral_crest.png"
+      },
+      "atlas_rect": [
+        2,
+        82,
+        48,
+        16
+      ]
+    },
+    {
+      "name": "divider",
+      "category": "decoration",
+      "width": 64,
+      "height": 8,
+      "path": "png/1x/decoration/divider.png",
+      "scaled_paths": {
+        "2": "png/2x/decoration/divider.png",
+        "4": "png/4x/decoration/divider.png"
+      },
+      "atlas_rect": [
+        54,
+        82,
+        64,
+        8
+      ]
+    },
+    {
+      "name": "bar_frame",
+      "category": "bars",
+      "width": 96,
+      "height": 14,
+      "fill_rect": [
+        8,
+        4,
+        80,
+        6
+      ],
+      "path": "png/1x/bars/bar_frame.png",
+      "scaled_paths": {
+        "2": "png/2x/bars/bar_frame.png",
+        "4": "png/4x/bars/bar_frame.png"
+      },
+      "atlas_rect": [
+        122,
+        82,
+        96,
+        14
+      ]
+    },
+    {
+      "name": "fill_health",
+      "category": "bars",
+      "width": 80,
+      "height": 6,
+      "placement": [
+        8,
+        4
+      ],
+      "crop_horizontal": true,
+      "path": "png/1x/bars/fill_health.png",
+      "scaled_paths": {
+        "2": "png/2x/bars/fill_health.png",
+        "4": "png/4x/bars/fill_health.png"
+      },
+      "atlas_rect": [
+        2,
+        102,
+        80,
+        6
+      ]
+    },
+    {
+      "name": "fill_mana",
+      "category": "bars",
+      "width": 80,
+      "height": 6,
+      "placement": [
+        8,
+        4
+      ],
+      "crop_horizontal": true,
+      "path": "png/1x/bars/fill_mana.png",
+      "scaled_paths": {
+        "2": "png/2x/bars/fill_mana.png",
+        "4": "png/4x/bars/fill_mana.png"
+      },
+      "atlas_rect": [
+        86,
+        102,
+        80,
+        6
+      ]
+    },
+    {
+      "name": "fill_stamina",
+      "category": "bars",
+      "width": 80,
+      "height": 6,
+      "placement": [
+        8,
+        4
+      ],
+      "crop_horizontal": true,
+      "path": "png/1x/bars/fill_stamina.png",
+      "scaled_paths": {
+        "2": "png/2x/bars/fill_stamina.png",
+        "4": "png/4x/bars/fill_stamina.png"
+      },
+      "atlas_rect": [
+        170,
+        102,
+        80,
+        6
+      ]
+    },
+    {
+      "name": "slot_normal",
+      "category": "slots",
+      "width": 24,
+      "height": 24,
+      "state": "normal",
+      "path": "png/1x/slots/slot_normal.png",
+      "scaled_paths": {
+        "2": "png/2x/slots/slot_normal.png",
+        "4": "png/4x/slots/slot_normal.png"
+      },
+      "atlas_rect": [
+        2,
+        112,
+        24,
+        24
+      ]
+    },
+    {
+      "name": "slot_hover",
+      "category": "slots",
+      "width": 24,
+      "height": 24,
+      "state": "hover",
+      "path": "png/1x/slots/slot_hover.png",
+      "scaled_paths": {
+        "2": "png/2x/slots/slot_hover.png",
+        "4": "png/4x/slots/slot_hover.png"
+      },
+      "atlas_rect": [
+        30,
+        112,
+        24,
+        24
+      ]
+    },
+    {
+      "name": "slot_selected",
+      "category": "slots",
+      "width": 24,
+      "height": 24,
+      "state": "selected",
+      "path": "png/1x/slots/slot_selected.png",
+      "scaled_paths": {
+        "2": "png/2x/slots/slot_selected.png",
+        "4": "png/4x/slots/slot_selected.png"
+      },
+      "atlas_rect": [
+        58,
+        112,
+        24,
+        24
+      ]
+    },
+    {
+      "name": "slot_disabled",
+      "category": "slots",
+      "width": 24,
+      "height": 24,
+      "state": "disabled",
+      "path": "png/1x/slots/slot_disabled.png",
+      "scaled_paths": {
+        "2": "png/2x/slots/slot_disabled.png",
+        "4": "png/4x/slots/slot_disabled.png"
+      },
+      "atlas_rect": [
+        86,
+        112,
+        24,
+        24
+      ]
+    },
+    {
+      "name": "checkbox_off",
+      "category": "controls",
+      "width": 16,
+      "height": 16,
+      "state": "off",
+      "path": "png/1x/controls/checkbox_off.png",
+      "scaled_paths": {
+        "2": "png/2x/controls/checkbox_off.png",
+        "4": "png/4x/controls/checkbox_off.png"
+      },
+      "atlas_rect": [
+        114,
+        112,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "checkbox_on",
+      "category": "controls",
+      "width": 16,
+      "height": 16,
+      "state": "on",
+      "path": "png/1x/controls/checkbox_on.png",
+      "scaled_paths": {
+        "2": "png/2x/controls/checkbox_on.png",
+        "4": "png/4x/controls/checkbox_on.png"
+      },
+      "atlas_rect": [
+        134,
+        112,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "cursor_pointer",
+      "category": "controls",
+      "width": 16,
+      "height": 16,
+      "hotspot": [
+        1,
+        1
+      ],
+      "path": "png/1x/controls/cursor_pointer.png",
+      "scaled_paths": {
+        "2": "png/2x/controls/cursor_pointer.png",
+        "4": "png/4x/controls/cursor_pointer.png"
+      },
+      "atlas_rect": [
+        154,
+        112,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "continue_00",
+      "category": "controls",
+      "width": 16,
+      "height": 16,
+      "animation": "continue",
+      "frame": 0,
+      "duration_ms": 150,
+      "path": "png/1x/controls/continue_00.png",
+      "scaled_paths": {
+        "2": "png/2x/controls/continue_00.png",
+        "4": "png/4x/controls/continue_00.png"
+      },
+      "atlas_rect": [
+        174,
+        112,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "continue_01",
+      "category": "controls",
+      "width": 16,
+      "height": 16,
+      "animation": "continue",
+      "frame": 1,
+      "duration_ms": 150,
+      "path": "png/1x/controls/continue_01.png",
+      "scaled_paths": {
+        "2": "png/2x/controls/continue_01.png",
+        "4": "png/4x/controls/continue_01.png"
+      },
+      "atlas_rect": [
+        194,
+        112,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "continue_02",
+      "category": "controls",
+      "width": 16,
+      "height": 16,
+      "animation": "continue",
+      "frame": 2,
+      "duration_ms": 150,
+      "path": "png/1x/controls/continue_02.png",
+      "scaled_paths": {
+        "2": "png/2x/controls/continue_02.png",
+        "4": "png/4x/controls/continue_02.png"
+      },
+      "atlas_rect": [
+        214,
+        112,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "continue_03",
+      "category": "controls",
+      "width": 16,
+      "height": 16,
+      "animation": "continue",
+      "frame": 3,
+      "duration_ms": 150,
+      "path": "png/1x/controls/continue_03.png",
+      "scaled_paths": {
+        "2": "png/2x/controls/continue_03.png",
+        "4": "png/4x/controls/continue_03.png"
+      },
+      "atlas_rect": [
+        234,
+        112,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_heart",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_heart.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_heart.png",
+        "4": "png/4x/icons/icon_heart.png"
+      },
+      "atlas_rect": [
+        2,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_spark",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_spark.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_spark.png",
+        "4": "png/4x/icons/icon_spark.png"
+      },
+      "atlas_rect": [
+        22,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_bolt",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_bolt.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_bolt.png",
+        "4": "png/4x/icons/icon_bolt.png"
+      },
+      "atlas_rect": [
+        42,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_bag",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_bag.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_bag.png",
+        "4": "png/4x/icons/icon_bag.png"
+      },
+      "atlas_rect": [
+        62,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_settings",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_settings.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_settings.png",
+        "4": "png/4x/icons/icon_settings.png"
+      },
+      "atlas_rect": [
+        82,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_close",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_close.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_close.png",
+        "4": "png/4x/icons/icon_close.png"
+      },
+      "atlas_rect": [
+        102,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_check",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_check.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_check.png",
+        "4": "png/4x/icons/icon_check.png"
+      },
+      "atlas_rect": [
+        122,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_arrow_left",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_arrow_left.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_arrow_left.png",
+        "4": "png/4x/icons/icon_arrow_left.png"
+      },
+      "atlas_rect": [
+        142,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_arrow_right",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_arrow_right.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_arrow_right.png",
+        "4": "png/4x/icons/icon_arrow_right.png"
+      },
+      "atlas_rect": [
+        162,
+        140,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "icon_pause",
+      "category": "icons",
+      "width": 16,
+      "height": 16,
+      "path": "png/1x/icons/icon_pause.png",
+      "scaled_paths": {
+        "2": "png/2x/icons/icon_pause.png",
+        "4": "png/4x/icons/icon_pause.png"
+      },
+      "atlas_rect": [
+        182,
+        140,
+        16,
+        16
+      ]
+    }
+  ]
+}

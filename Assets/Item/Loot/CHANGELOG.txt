@@ -1,0 +1,6 @@
+CHANGELOG
+
+v1.0  (2026-12-04)
+ - First release: 560 icons.
+
+AI was used to help make this project.

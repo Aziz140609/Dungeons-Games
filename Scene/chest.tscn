@@ -54,3 +54,6 @@ shape = SubResource("RectangleShape2D_bjqgx")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=501483836]
 position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_bjqgx")
+
+[node name="TitikJatuhItem" type="Marker2D" parent="." unique_id=1536171197]
+position = Vector2(0, 20)

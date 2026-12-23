@@ -56,4 +56,5 @@ position = Vector2(211, 181)
 position = Vector2(308, 210)
 
 [node name="chest" parent="." unique_id=1494662509 instance=ExtResource("5_ihreq")]
-position = Vector2(293, 287)
+position = Vector2(298, 314)
+rotation = 3.1415927

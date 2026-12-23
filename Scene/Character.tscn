@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://hlrd3xrb6jag" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Free Soldier&Orc/Characters(100x100 split)/Soldier/Soldier/Soldier_Death.png" id="3_nm7eu"]
 [ext_resource type="Texture2D" uid="uid://d371dscqaaud7" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Free Soldier&Orc/Characters(100x100 split)/Soldier/Soldier/Soldier_Walk.png" id="3_us202"]
 [ext_resource type="Texture2D" uid="uid://dj6hrrju4lsnx" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Free Soldier&Orc/Characters(100x100 split)/Soldier/Soldier/Soldier_Attack01.png" id="5_nm7eu"]
+[ext_resource type="Texture2D" uid="uid://hjp1dbybyefn" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Free Soldier&Orc/Characters(100x100 split)/Soldier/Soldier with shadows/Soldier_Attack02.png" id="6_jm7yx"]
 [ext_resource type="PackedScene" uid="uid://bgfbec3blmmf3" path="res://Scene/HUD.tscn" id="7_ei0lb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x2qq5"]
@@ -86,6 +87,30 @@ region = Rect2(400, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4xunl"]
 atlas = ExtResource("5_nm7eu")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3m1a"]
+atlas = ExtResource("6_jm7yx")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ij2m5"]
+atlas = ExtResource("6_jm7yx")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohg5i"]
+atlas = ExtResource("6_jm7yx")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo1o0"]
+atlas = ExtResource("6_jm7yx")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngyj5"]
+atlas = ExtResource("6_jm7yx")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufon1"]
+atlas = ExtResource("6_jm7yx")
 region = Rect2(500, 0, 100, 100)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jm7yx"]
@@ -204,6 +229,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_j3m1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ij2m5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohg5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xo1o0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngyj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ufon1")
+}],
+"loop": 0,
+"name": &"attack2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jm7yx")
 }, {
 "duration": 1.0,
@@ -244,7 +292,7 @@ script = ExtResource("1_q5f08")
 
 [node name="PlayerAnimate" type="AnimatedSprite2D" parent="." unique_id=366613316]
 sprite_frames = SubResource("SpriteFrames_bjqgx")
-animation = &"attack1"
+animation = &"attack2"
 autoplay = "Idle"
 frame = 5
 frame_progress = 1.0

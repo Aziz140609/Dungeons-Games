@@ -7,6 +7,7 @@ extends StaticBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var interaction_area: Area2D = get_node_or_null("InteractionArea") if has_node("InteractionArea") else get_node_or_null("Area2D")
+@onready var titik_jatuh_item: Marker2D = get_node_or_null("TitikJatuhItem") as Marker2D
 
 var sudah_terbuka: bool = false
 var player_di_dalam: bool = false
@@ -77,8 +78,13 @@ func _keluarkan_hadiah() -> void:
 					item_baru.monitoring = true
 			)
 
-		var target_offset := Vector2(randf_range(-16.0, 16.0), randf_range(16.0, 24.0))
-		var posisi_akhir := global_position + target_offset
+		var posisi_akhir: Vector2
+		if titik_jatuh_item:
+			var variasi := Vector2(randf_range(-4.0, 4.0), randf_range(-4.0, 4.0))
+			posisi_akhir = titik_jatuh_item.global_position + variasi
+		else:
+			var target_offset := Vector2(randf_range(-16.0, 16.0), randf_range(16.0, 24.0))
+			posisi_akhir = global_position + target_offset
 		var posisi_puncak := global_position.lerp(posisi_akhir, 0.5) + Vector2(0.0, -14.0)
 
 		var tween := item_baru.create_tween()

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dkq8jnkwb6gy4" path="res://Scene/Character.tscn" id="2_03iqk"]
 [ext_resource type="PackedScene" uid="uid://c5q08cxrbvf3" path="res://Scene/org.tscn" id="3_ihreq"]
 [ext_resource type="PackedScene" uid="uid://b4wy772w2y4wv" path="res://Scene/healing_item.tscn" id="4_03iqk"]
+[ext_resource type="PackedScene" uid="uid://bfvacdws5o3gg" path="res://Scene/chest.tscn" id="5_ihreq"]
 
 [node name="Game" type="Node2D" unique_id=1874904585]
 
@@ -53,3 +54,6 @@ position = Vector2(211, 181)
 
 [node name="healing item2" parent="." unique_id=1257324828 instance=ExtResource("4_03iqk")]
 position = Vector2(308, 210)
+
+[node name="chest" parent="." unique_id=1494662509 instance=ExtResource("5_ihreq")]
+position = Vector2(293, 287)

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bfvacdws5o3gg"]
+
+[ext_resource type="Texture2D" uid="uid://ccnrsh7tcm0yy" path="res://Assets/Dungeon Crawler Assets/Chests/Chest 3 Wide.png" id="1_if2wm"]
+[ext_resource type="Script" uid="uid://b2sbnbh6dwx1a" path="res://Script/chest.gd" id="2_chest"]
+[ext_resource type="Resource" path="res://Assets/Item/healing_potion.tres" id="3_potion"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw8v6"]
+atlas = ExtResource("1_if2wm")
+region = Rect2(0, 0, 32, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imxax"]
+atlas = ExtResource("1_if2wm")
+region = Rect2(32, 0, 32, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8jovo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw8v6")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imxax")
+}],
+"loop": 1,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjqgx"]
+size = Vector2(30, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bjqgx"]
+radius = 21.053503
+
+[node name="chest" type="StaticBody2D" unique_id=1494662509]
+script = ExtResource("2_chest")
+isi_hadiah = ExtResource("3_potion")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1298438028]
+sprite_frames = SubResource("SpriteFrames_8jovo")
+animation = &"closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=895427880]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_bjqgx")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1160299811]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=501483836]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_bjqgx")

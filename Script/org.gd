@@ -22,6 +22,8 @@ var has_hit_this_attack: bool = false
 
 func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
+	wall_min_slide_angle = 0.0
+	slide_on_ceiling = true
 	health = max_health
 	if health_bar:
 		health_bar.max_value = max_health

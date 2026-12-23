@@ -279,8 +279,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjqgx"]
-size = Vector2(8.0625, 7.75)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bjqgx"]
+radius = 4.0
+height = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
 bg_color = Color(0.15, 0.15, 0.15, 0.75)
@@ -297,7 +298,7 @@ animation = &"idle"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=211854837]
-shape = SubResource("RectangleShape2D_bjqgx")
+shape = SubResource("CapsuleShape2D_bjqgx")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=1052498734]
 offset_left = -10.0

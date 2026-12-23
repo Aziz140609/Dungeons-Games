@@ -169,7 +169,7 @@ func _get_health_bar() -> ProgressBar:
 
 
 func _get_slot_icon(slot: Node) -> TextureRect:
-	for path in ["ItemIcon", "Item Icon"]:
+	for path in ["MarginContainer/ItemIcon", "MarginContainer/Item Icon", "ItemIcon", "Item Icon"]:
 		var node := slot.get_node_or_null(path) as TextureRect
 		if node:
 			return node

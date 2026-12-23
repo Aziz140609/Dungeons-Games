@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://cyo2f8r3381k" path="res://Script/item_data.gd" id="1_itemdata"]
+[ext_resource type="Texture2D" uid="uid://dvkbuo0y26rp8" path="res://Assets/Item/Red Potion Pixel Art Sprite.png" id="2_ikon"]
+
+[resource]
+script = ExtResource("1_itemdata")
+nama = "Healing Potion"
+ikon = ExtResource("2_ikon")
+bisa_ditumpuk = true
+nilai_heal = 30

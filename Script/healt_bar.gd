@@ -74,10 +74,12 @@ func tambah_item(item_baru: ItemData, jumlah: int = 1) -> bool:
 	if item_baru.bisa_ditumpuk:
 		for i in range(slot_data.size()):
 			var data := slot_data[i]
-			if not data.is_empty() and data["item"] == item_baru:
-				data["jumlah"] += jumlah
-				_perbarui_ui_slot(i)
-				return true
+			if not data.is_empty():
+				var item_slot := data["item"] as ItemData
+				if item_slot == item_baru or (item_slot and item_baru.nama != "" and item_slot.nama == item_baru.nama):
+					data["jumlah"] += jumlah
+					_perbarui_ui_slot(i)
+					return true
 
 	# 2. Cari slot kosong pertama
 	for i in range(slot_data.size()):

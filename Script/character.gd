@@ -5,23 +5,19 @@ signal health_changed(current_health: int, max_health: int)
 signal died
 
 const SPEED = 150.0
-const DEFAULT_SPRITE_POSITION = Vector2(0.0, 0.0)
-const DEFAULT_SPRITE_SCALE = Vector2(1.0, 1.0)
-const ANIM_TRANSFORMS := {
-	"walkup": {"position": Vector2(0.0, -2.0), "scale": Vector2(0.147, 0.163)},
-	"walkdown": {"position": Vector2(0.0, -3.0), "scale": Vector2(0.147, 0.163)},
-	"idleup": {"position": Vector2(0.0, 0.0), "scale": Vector2(0.09, 0.1)},
-	"idledown": {"position": Vector2(0.0, -2.0), "scale": Vector2(0.09, 0.1)},
-	"attack1up": {"position": Vector2(0.0, 0.0), "scale": Vector2(0.18, 0.199)},
-	"attack1down": {"position": Vector2(0.0, 0.0), "scale": Vector2(0.18, 0.199)},
-}
+const DAMAGE_SPRITE_POSITION = Vector2(0.0, -3.0)
+const DAMAGE_SPRITE_SCALE = Vector2(0.075, 0.087)
 
 @export var max_health: int = 100
 @export var attack_damage: int = 20
 
 @onready var animated_sprite: AnimatedSprite2D = get_node_or_null("PlayerAnimate") if has_node("PlayerAnimate") else get_node_or_null("AnimatedSprite2D")
-@onready var attack_area: Area2D = get_node_or_null("AttackAreaSide") if has_node("AttackAreaSide") else get_node_or_null("AttackArea")
-@onready var attack_shape: CollisionShape2D = attack_area.get_node_or_null("CollisionShape2D") as CollisionShape2D if attack_area else null
+@onready var attack_area_side: Area2D = get_node_or_null("AttackAreaSide") if has_node("AttackAreaSide") else get_node_or_null("AttackArea")
+@onready var attack_shape_side: CollisionShape2D = attack_area_side.get_node_or_null("CollisionShape2D") as CollisionShape2D if attack_area_side else null
+@onready var attack_area_left: Area2D = get_node_or_null("AttackAreaLeft")
+@onready var attack_shape_left: CollisionShape2D = get_node_or_null("AttackAreaLeft/CollisionShape2D")
+@onready var attack_area_right: Area2D = get_node_or_null("AttackAreaRight")
+@onready var attack_shape_right: CollisionShape2D = get_node_or_null("AttackAreaRight/CollisionShape2D")
 @onready var attack_area_up: Area2D = get_node_or_null("AttackAreaUp")
 @onready var attack_shape_up: CollisionShape2D = get_node_or_null("AttackAreaUp/CollisionShape2D")
 @onready var attack_area_down: Area2D = get_node_or_null("AttackAreaDown")
@@ -36,7 +32,9 @@ var health: int:
 var is_dead: bool = false
 var is_attacking: bool = false
 var hurt_timer: float = 0.0
-var last_facing: String = "side"
+var last_facing: String = "down"
+var default_sprite_position: Vector2 = Vector2.ZERO
+var default_sprite_scale: Vector2 = Vector2.ONE
 
 
 func _ready() -> void:
@@ -45,11 +43,13 @@ func _ready() -> void:
 	current_health = max_health
 	call_deferred("_sync_hud_health")
 	if animated_sprite:
+		default_sprite_position = animated_sprite.position
+		default_sprite_scale = animated_sprite.scale
 		if not animated_sprite.animation_changed.is_connected(_on_animated_sprite_animation_changed):
 			animated_sprite.animation_changed.connect(_on_animated_sprite_animation_changed)
 		_on_animated_sprite_animation_changed()
 	_disable_all_attack_shapes()
-	for area in [attack_area, attack_area_up, attack_area_down]:
+	for area in [attack_area_side, attack_area_left, attack_area_right, attack_area_up, attack_area_down]:
 		if area and not area.body_entered.is_connected(_on_attack_area_body_entered):
 			area.body_entered.connect(_on_attack_area_body_entered)
 
@@ -69,41 +69,43 @@ func _physics_process(delta: float) -> void:
 	if hurt_timer > 0.0:
 		hurt_timer -= delta
 
+	if is_attacking:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
 	# Get the input direction and handle the 8-directional top-down movement.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if direction != Vector2.ZERO:
 		velocity = direction * SPEED
+		if animated_sprite:
+			animated_sprite.flip_h = false
 		if absf(direction.x) >= absf(direction.y):
-			last_facing = "side"
-			if animated_sprite:
-				animated_sprite.flip_h = direction.x < 0.0
-			if attack_area:
-				attack_area.scale.x = -1 if direction.x < 0.0 else 1
-			if hurt_timer <= 0.0 and not is_attacking:
-				_play_animation("WalkSide", "walk")
+			if direction.x < 0.0:
+				last_facing = "left"
+				if attack_area_side:
+					attack_area_side.scale.x = -1.0
+				if hurt_timer <= 0.0 and not is_attacking:
+					_play_animation("WalkLeft", "WalkSide")
+			else:
+				last_facing = "right"
+				if attack_area_side:
+					attack_area_side.scale.x = 1.0
+				if hurt_timer <= 0.0 and not is_attacking:
+					_play_animation("WalkRight", "WalkSide")
 		elif direction.y < 0.0:
 			last_facing = "up"
-			if animated_sprite:
-				animated_sprite.flip_h = false
 			if hurt_timer <= 0.0 and not is_attacking:
-				_play_animation("WalkUp", "walk")
+				_play_animation("WalkUp", "WalkDown")
 		else:
 			last_facing = "down"
-			if animated_sprite:
-				animated_sprite.flip_h = false
 			if hurt_timer <= 0.0 and not is_attacking:
-				_play_animation("WalkDown", "walk")
+				_play_animation("WalkDown", "WalkUp")
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
 		if hurt_timer <= 0.0 and not is_attacking:
-			match last_facing:
-				"up":
-					_play_animation("IdleUp", "Idle")
-				"down":
-					_play_animation("IdleDown", "Idle")
-				_:
-					_play_animation("IdleSide", "Idle")
+			_play_directional_animation("Idle", "IdleDown")
 
 	move_and_slide()
 
@@ -120,20 +122,34 @@ func attack() -> void:
 				attack_area_up.scale.y = 1.0
 			if attack_shape_up:
 				attack_shape_up.disabled = false
-			_play_animation("Attack1Up", "attack1")
+			_play_animation("Attack1Up", "Attack1Down")
 		"down":
 			if attack_shape_down:
 				attack_shape_down.disabled = false
 			elif attack_area_up and attack_shape_up:
 				attack_area_up.scale.y = -1.0
 				attack_shape_up.disabled = false
-			_play_animation("Attack1Down", "attack1")
+			_play_animation("Attack1Down", "Attack1Up")
+		"left":
+			if attack_shape_left:
+				attack_shape_left.disabled = false
+			elif attack_area_side and attack_shape_side:
+				attack_area_side.scale.x = -1.0
+				attack_shape_side.disabled = false
+			_play_animation("Attack1Left", "Attack1Side")
 		_:
-			if attack_shape:
-				attack_shape.disabled = false
-			_play_animation("Attack1Side", "attack1")
+			if attack_shape_right:
+				attack_shape_right.disabled = false
+			elif attack_area_side and attack_shape_side:
+				attack_area_side.scale.x = 1.0
+				attack_shape_side.disabled = false
+			_play_animation("Attack1Right", "Attack1Side")
 
-	await get_tree().create_timer(0.5).timeout
+	if animated_sprite and animated_sprite.is_playing():
+		await animated_sprite.animation_finished
+	else:
+		await get_tree().create_timer(0.5).timeout
+
 	_disable_all_attack_shapes()
 	if attack_area_up:
 		attack_area_up.scale.y = 1.0
@@ -141,7 +157,7 @@ func attack() -> void:
 
 
 func _disable_all_attack_shapes() -> void:
-	for shape in [attack_shape, attack_shape_up, attack_shape_down]:
+	for shape in [attack_shape_side, attack_shape_left, attack_shape_right, attack_shape_up, attack_shape_down]:
 		if shape:
 			shape.disabled = true
 
@@ -155,13 +171,24 @@ func _on_animated_sprite_animation_changed() -> void:
 	if not animated_sprite:
 		return
 	var anim_key := String(animated_sprite.animation).to_lower().replace(" ", "")
-	if ANIM_TRANSFORMS.has(anim_key):
-		var config: Dictionary = ANIM_TRANSFORMS[anim_key]
-		animated_sprite.position = config["position"]
-		animated_sprite.scale = config["scale"]
+	if anim_key.begins_with("damage"):
+		animated_sprite.position = DAMAGE_SPRITE_POSITION
+		animated_sprite.scale = DAMAGE_SPRITE_SCALE
 	else:
-		animated_sprite.position = DEFAULT_SPRITE_POSITION
-		animated_sprite.scale = DEFAULT_SPRITE_SCALE
+		animated_sprite.position = default_sprite_position
+		animated_sprite.scale = default_sprite_scale
+
+
+func _play_directional_animation(base_name: String, fallback: String) -> void:
+	var suffix := "Down"
+	match last_facing:
+		"up":
+			suffix = "Up"
+		"left":
+			suffix = "Left"
+		"right":
+			suffix = "Right"
+	_play_animation(base_name + suffix, fallback)
 
 
 func _play_animation(primary: String, fallback: String) -> void:
@@ -185,11 +212,11 @@ func take_damage(amount: int) -> void:
 		hurt_timer = 0.0
 		set_process_input(false)
 		set_process_unhandled_input(false)
-		_play_animation("death", "Death")
+		_play_directional_animation("Death", "Death")
 		died.emit()
 	else:
 		hurt_timer = 0.35
-		_play_animation("damage", "Damage")
+		_play_directional_animation("Damage", "Damage")
 
 
 func heal(amount: int) -> void:
